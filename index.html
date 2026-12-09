@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فرّز — مساعد فرز المخلفات بالذكاء الاصطناعي</title>
+
+    <!-- Bootstrap 5 RTL CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- IBM Plex Sans Arabic Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="./CSS/Style.css" />
+  </head>
+  <body>
+    <!-- 1. Header / Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <span class="brand-icon"><i class="bi bi-recycle"></i></span>
+          فرّز
+        </a>
+
+        <button
+          class="navbar-toggler border-0 text-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <i class="bi bi-list fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#how-it-works">إزاي بيشتغل</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">المميزات</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pricing">الأسعار</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">عن المشروع</a>
+            </li>
+          </ul>
+          <a href="#scanner" class="btn btn-open-scanner" id="btnHeaderScanner"
+            >افتح الماسح</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7">
+            <div class="badge-ai">
+              <i class="bi bi-stars"></i> ذكاء اصطناعي جوه موبايلك — مجاناً
+            </div>
+            <h1 class="hero-title">
+              وجّه الكاميرا...<br />
+              <span class="farraz">فرّز</span> يقولك هي إيه <br />وتسوى كام
+            </h1>
+            <p class="hero-description">
+              زجاجة، كانز، لابتوب قديم، بطارية... فرّز بيتعرف على أكثر من 110
+              حاجة من البيت، ويقولك تتصرف فيها إزاي، تسوى كام في سوق الخردة، ولو
+              خطرة يقولك تتصرف إزاي.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#scanner" class="btn btn-try" id="btnTryScanner">
+                <i class="bi bi-qr-code-scan"></i> جرب الماسح
+              </a>
+              <a href="#how-it-works" class="btn btn-how-it-works">
+                <i class="bi bi-play-circle"></i> شوف إزاي بيشتغل
+              </a>
+            </div>
+          </div>
+
+          <!-- Phone Visual Scanner Mockup -->
+          <!-- Phone Visual Scanner Mockup -->
+          <div class="col-lg-5 text-center">
+            <div class="phone-mockup" id="scanner">
+              <div class="scanner-frame" id="scannerFrame">
+                <div class="iphone"></div>
+
+                <!-- بداية تأثير مربع الفحص والخط الأخضر الداخلي -->
+                <div class="scan-window">
+                  <!-- الأقواس الأربعة المحيطة بالمربع الصغير -->
+                  <div class="scanner-corner top-left"></div>
+                  <div class="scanner-corner top-right"></div>
+                  <div class="scanner-corner bottom-left"></div>
+                  <div class="scanner-corner bottom-right"></div>
+
+                  <!-- خط الليزر الأخضر الذكي (يتحرك عمودياً داخل الأقواس فقط) -->
+                  <div class="laser-scanner-line"></div>
+
+                  <!-- حاوية الأيقونات الذكية الصافية -->
+                  <div id="dynamic-icon-container" class="icon-display-area">
+                    <!-- يتم حقن الـ SVG هنا عبر الـ JavaScript كل ثانيتين -->
+                  </div>
+                </div>
+
+                <!-- بطاقة تفاصيل النتيجة المحدثة تلقائياً (المربع الأبيض السفلي) -->
+                <div class="info-result-card">
+                  <div class="info-top-row">
+                    <span id="res-name" class="info-title">جاري الفحص...</span>
+                    <span id="res-badge" class="info-badge"
+                      >بلاستيك - تعاد</span
+                    >
+                  </div>
+                  <div class="info-bottom-row">
+                    <span class="coin-symbol">🪙</span>
+                    <span id="res-price" class="info-price"
+                      >00 - 00 جنيه للكيلو</span
+                    >
+                  </div>
+                </div>
+                <!-- نهاية تأثير مربع الفحص والبطاقة -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="precentages">
+          <div class="All">
+            <div class="precent-one">
+              <div>
+                <h3>٩٦٪</h3>
+                <p>دقة على صور ماشافهاش</p>
+              </div>
+            </div>
+            <div class="precent-one">
+              <div>
+                <h3>١١٠+</h3>
+                <p>حاجة بيعرفها بالاسم</p>
+              </div>
+            </div>
+            <div class="precent-one">
+              <div>
+                <h3>١٠٬١٤٦</h3>
+                <p>صورة حقيقية اتعلّم منها</p>
+              </div>
+            </div>
+            <div class="precent-one">
+              <div>
+                <h3>٠ جنيه</h3>
+                <p>تكلفة — ولا اشتراك</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Section: إزاي بيشتغل -->
+    <section id="how-it-works">
+      <div class="container">
+        <h2 class="section-title one">إزاي بيشتغل؟</h2>
+        <h2 class="section-title">ثلاث خطوات… وخلاص</h2>
+        <p class="section-subtitle">
+          ثلاث خطوات بسيطة عشان تحول النفايات والمخلفات إلى قيمة وتعرف التصرف
+          الصح مع كل خامة
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-icon">1</div>
+              <h4>1. وجّه الكاميرا</h4>
+              <p class="first-step">
+                على أي حاجة هترميها — الاسم بيظهر على طول وانت بتحرّك الموبايل.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-icon">2</div>
+              <h4>2. اعرف هي إيه</h4>
+              <p class="first-step">
+                اسم الحاجة، خامتها، تتعاد ولا لأ، وبتتفكّك لإيه — ولو مش متأكد
+                بيقولك.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-icon">3</div>
+              <h4>3. فرّز وكسّب</h4>
+              <p class="first-step">
+                يقولك سعرها عند الروبابيكيا، وبيحسبلك فلوسك واللي وفّرته للبيئة.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Section: المميزات -->
+    <!-- <section id="features">
+      <div class="container">
+        <h2 class="section-title">مميزات منصة فرّز</h2>
+        <p class="section-subtitle">
+          تقنيات حديثة مصممة لتسهيل إعادة التدوير للجميع
+        </p>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-lightning-charge"></i>
+              </div>
+              <h5>تعرف فوري</h5>
+              <p class="text-muted">
+                التعرف على المواد الصلبة، البلاستيك، المعادن والأجهزة في ثواني
+                معدودة.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon">
+                <i class="bi bi-shield-exclamation"></i>
+              </div>
+              <h5>تنبيه للمواد الخطرة</h5>
+              <p class="text-muted">
+                إرشادات أمان فورية للتعامل مع البطاريات، الإلكترونيات، والمواد
+                السامة.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon"><i class="bi bi-graph-up-arrow"></i></div>
+              <h5>تسعير سوق الخردة</h5>
+              <p class="text-muted">
+                تقدير فوري لسعر الخردة بناءً على أسعار السوق الحالية لتشجيع
+                إعادة التدوير.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="custom-card">
+              <div class="card-icon"><i class="bi bi-phone"></i></div>
+              <h5>يعمل على كل الأجهزة</h5>
+              <p class="text-muted">
+                تطبيق ويب خفيف يعمل مباشرة من خلال المتصفح على أي موبايل.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- 3. Section: المميزات المطور المطابق تماماً للصورة المعروضة -->
+    <section id="features" class="features-grid-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="badge-feature-main">
+            <i class="bi bi-stars"></i> المميزات
+          </div>
+          <h2 class="features-main-title">مش مجرد "دي بلاستيك"</h2>
+          <p class="features-main-subtitle">
+            فرّز بيفكّر زي واحد فاهم في الفرز وفي سوق الخردة المصري.
+          </p>
+        </div>
+
+        <!-- الصف الأول: البطاقات العريضة المزدوجة -->
+        <div class="row g-4 mb-4">
+          <!-- بطاقة: تسوى كام؟ -->
+          <div class="col-md-5">
+            <div class="feature-dark-card highlight-border">
+              <div class="card-icon-top"><i class="bi bi-cash-coin"></i></div>
+              <h4>تسوى كام؟</h4>
+              <p class="card-text-body">
+                أسعار حقيقية من تقارير سوق الخردة (أكتوبر 2026): الكانز 70-80
+                جنيه للكيلو — يعني الكانز الواحد بحوالي جنيه.
+              </p>
+            </div>
+          </div>
+
+          <!-- بطاقة: بيفكك الحاجة المركبة -->
+          <div class="col-md-7">
+            <div class="feature-dark-card">
+              <div class="card-icon-top"><i class="bi bi-boxes"></i></div>
+              <h4>بيفكك الحاجة المركبة</h4>
+              <p class="card-text-body">
+                الزجاجة: جسمها PET، والغطا بلاستيك تاني، والليبل يتشال. علبة
+                العصير: ورق + بلاستيك + ألومنيوم.
+              </p>
+              <div class="badges-row-inline">
+                <div class="badge-tag tag-pet">
+                  <i class="bi bi-recycle"></i> PET
+                </div>
+                <div class="badge-tag tag-pp">
+                  <i class="bi bi-recycle"></i> PP
+                </div>
+                <div class="badge-tag tag-label">الليبل</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- الصف الثاني: بطاقات الشبكة الثلاثية الوسطى -->
+        <div class="row g-4 mb-4">
+          <!-- بطاقة: الساعات الفورية -->
+          <div class="col-md-4">
+            <div class="feature-dark-card">
+              <div class="card-icon-top exclamation-triangle">
+                <i class="bi bi-exclamation-triangle"></i>
+              </div>
+              <h4>الحاجات الخطرة</h4>
+              <p class="card-text-body">
+                بطاريات، أدوية، إلكترونيات، لمبات — تحذير واضح وتتصرف فيها إزاي.
+              </p>
+            </div>
+          </div>
+
+          <!-- بطاقة: يقول "مش متأكد" -->
+          <div class="col-md-4">
+            <div class="feature-dark-card">
+              <div class="card-icon-top">
+                <i class="bi bi-question-circle"></i>
+              </div>
+              <h4>يقول "مش متأكد"</h4>
+              <p class="card-text-body">
+                لو الصورة مش واضحة بيفضل يقولك بدل ما يغلط بثقة — ويقترح أقرب
+                احتمالية.
+              </p>
+            </div>
+          </div>
+
+          <!-- بطاقة: بيتكلم عربي -->
+          <div class="col-md-4">
+            <div class="feature-dark-card">
+              <div class="card-icon-top"><i class="bi bi-volume-up"></i></div>
+              <h4>بيتكلم عربي</h4>
+              <p class="card-text-body">
+                يقرألك النتيجة بالصوت — مفيد لكبار السن وضعاف النظر وعموم
+                المستخدمين.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- الصف الثالث السفلي: بطاقات التطوير الذاتي والدراسة -->
+        <div class="row g-4">
+          <!-- بطاقة: جمهورية اللغة مش في النماذج -->
+          <div class="col-md-6">
+            <div class="feature-dark-card">
+              <div class="card-icon-top"><i class="bi bi-patch-check"></i></div>
+              <h4>خصوصية كاملة ومن غير نت</h4>
+              <p class="card-text-body">
+                العقل الإلكتروني (MobileCLIP) شغال جوه المتصفح نفسه. الصورة
+                عمرها ما بتتبعت لأي حد، وبعد أول فتح الموقع بيشتغل حتى من غير
+                إنترنت.
+              </p>
+            </div>
+          </div>
+
+          <!-- بطاقة: بيتعلم منك -->
+          <div class="col-md-6">
+            <div class="feature-dark-card">
+              <div class="card-icon-top"><i class="bi bi-stars"></i></div>
+              <h4>بيتعلم منك</h4>
+              <p class="card-text-body">
+                لو غلط تصلحه بضغطة والتصحيح بيتجمع علشان يتدرب عليه تاني ويرفع
+                من كفاءته مستقبلاً.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section: أسعار السوق الحقيقية - مطابق تماماً للصورة المعروضة -->
+    <section id="pricing" class="market-prices-section">
+      <div class="container">
+        <!-- العنوان العلوي -->
+        <div class="text-center mb-5">
+          <div class="badge-market-title">أسعار السوق</div>
+          <h2 class="market-main-heading">زبالتك ليها تمن</h2>
+          <p class="market-main-subheading">
+            الأسعار للكيلو — من البيت للسريح، ولو جمّعت كمية لتاجر الخردة.
+          </p>
+        </div>
+
+        <!-- لوحة الجدول الشفافة الداكنة -->
+        <div class="prices-table-wrapper">
+          <!-- صف العناوين الرئيسي للجدول -->
+          <div class="table-header-row">
+            <div class="header-col col-item">الحاجة</div>
+            <div class="header-col col-home">من البيت</div>
+            <div class="header-col col-merchant">للتاجر</div>
+          </div>
+
+          <!-- صفوف البيانات (الخامات والأسعار) -->
+          <div class="table-body-rows">
+            <!-- كانز ألومنيوم -->
+            <div class="data-market-row">
+              <div class="cell-col col-item font-weight-bold">
+                كانز ألومنيوم
+              </div>
+              <div class="cell-col col-home text-accent-green">70–80 ج</div>
+              <div class="cell-col col-merchant text-muted-price">85–90 ج</div>
+            </div>
+
+            <!-- زجاجة مية بلاستيك -->
+            <div class="data-market-row">
+              <div class="cell-col col-item font-weight-bold">
+                زجاجة مية بلاستيك (PET)
+              </div>
+              <div class="cell-col col-home text-accent-green">10–13 ج</div>
+              <div class="cell-col col-merchant text-muted-price">
+                18–18.5 ج
+              </div>
+            </div>
+
+            <!-- كرتون -->
+            <div class="data-market-row">
+              <div class="cell-col col-item">كرتون</div>
+              <div class="cell-col col-home text-accent-green">6–7 ج</div>
+              <div class="cell-col col-merchant text-muted-price">8–9 ج</div>
+            </div>
+
+            <!-- كتب وكشاكيل -->
+            <div class="data-market-row">
+              <div class="cell-col col-item">كتب وكشاكيل</div>
+              <div class="cell-col col-home text-accent-green">5–5.5 ج</div>
+              <div class="cell-col col-merchant text-muted-price">6.5–7 ج</div>
+            </div>
+
+            <!-- حديد -->
+            <div class="data-market-row">
+              <div class="cell-col col-item">حديد</div>
+              <div class="cell-col col-home text-accent-green">17–18 ج</div>
+              <div class="cell-col col-merchant text-muted-price">20–22 ج</div>
+            </div>
+
+            <!-- نحاس -->
+            <div class="data-market-row">
+              <div class="cell-col col-item">نحاس</div>
+              <div class="cell-col col-home text-accent-green">400–450 ج</div>
+              <div class="cell-col col-merchant text-muted-price">
+                530–550 ج
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تذييل المصدر والتوثيق الموجود بالأسفل بالملي -->
+        <div class="table-source-footer text-center mt-3">
+          المصدر:
+          <span class="source"
+            >شبكة تواصل — أسعار الخردة 25 أكتوبر 2026 • فيتو — أسعار الخردة 30
+            أكتوبر 2026</span
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Section: الأسعار -->
+    <!-- <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">الأسعار والخطط</h2>
+        <p class="section-subtitle">
+          استخدم فرّز مجاناً بالكامل أو للاستخدام التجاري والمؤسسات
+        </p>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-5">
+            <div class="custom-card border-success text-center">
+              <h3 class="mb-3">الأفراد</h3>
+              <h2 class="display-5 fw-bold text-success mb-3">مجاناً</h2>
+              <p class="text-muted mb-4">
+                لكل المستخدمين في المنازل للتعرف على النفايات والتخلص الآمن
+                منها.
+              </p>
+              <button class="btn btn-open-scanner w-100">
+                ابدأ الاستخدام الآن
+              </button>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="custom-card text-center">
+              <h3 class="mb-3">الشركات والإنشاءات</h3>
+              <h2 class="display-5 fw-bold mb-3">مخصص</h2>
+              <p class="text-muted mb-4">
+                ربط API، وتصنيف الكميات الكبيرة لمصانع إعادة التدوير وجمع
+                المخلفات.
+              </p>
+              <button class="btn btn-outline-light w-100">تواصل معنا</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- 5. Section: عن المشروع -->
+    <!-- 5. Section: عن المشروع - مطابق تماماً للشاشة بالكلمة والحرف -->
+    <section id="about" class="about-project-section">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <!-- الكارت الأيمن: تفاصيل المشروع والتقنيات -->
+          <div class="col-lg-7">
+            <div class="about-dark-card">
+              <div class="badge-about-title">عن المشروع</div>
+              <h3 class="about-main-heading">
+                مشروع تخرج — المعهد العالي للإداره وتكنولوجيا المعلومات بكفر
+                الشيخ
+              </h3>
+
+              <p class="about-desc-paragraph">
+                فرّز (Waste Classification Assistant) بيستخدم شبكة عصبية
+                (MobileCLIP من Apple) متدربة بالتعلم بالنقل على ١٠ آلاف صورة
+                مخلفات حقيقية من ٥ مصادر مفتوحة، مع قاموس لأكثر من ١١٠ حاجة من
+                البيت، وقاعدة معرفة بالأسعار والنصائح من السوق المصري.
+              </p>
+
+              <!-- شارات التقنيات المستعملة (Tech Stack) -->
+              <div class="tech-tags-wrapper">
+                <span class="tech-badge">MobileCLIP-S0</span>
+                <span class="tech-badge">Transfer Learning</span>
+                <span class="tech-badge">Zero-shot</span>
+                <span class="tech-badge">ONNX Runtime Web</span>
+                <span class="tech-badge">PWA أوفلاين</span>
+                <span class="tech-badge">Web Speech</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- الكارت الأيسر: إعداد فريق المشروع والإشراف -->
+          <div class="col-lg-5">
+            <div class="about-dark-card team-card text-center-aligned">
+              <div class="team-icon-box">
+                <i class="bi bi-mortarboard"></i>
+              </div>
+              <h4>إعداد فريق المشروع</h4>
+              <p class="supervision-text">
+                تحت إشراف هيئة التدريس بالمعهد — العام الدراسي ٢٠٢٦
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- 6. Section: جربه دلوقتي والماسح التفاعلي -->
+    <section class="final-cta-scanner-section">
+      <div class="container">
+        <!-- الواجهة الأولى: النص والزر (تظهر أولاً) -->
+        <!-- التعديل المطلوب لزرار الانتقال لصفحة جديدة -->
+        <div id="cta-initial-view" class="cta-content-block text-center">
+          <h2 class="cta-main-title">جرّبه دلوقتي على أي حاجة جنبك</h2>
+          <p class="cta-sub-title">
+            مش محتاج تنزّل أبليكيشن — افتح الموقع من موبايلك ووجّه الكاميرا.
+          </p>
+
+          <!-- تم تحويله لرابط ينقلك لصفحة مستقلة اسمها scanner.html وفي تبويب جديد -->
+          <a
+            href="scanner.html"
+            class="btn btn-action-pulse text-decoration-none"
+            >ابدأ بالنقر</a
+          >
+        </div>
+
+        <!-- الواجهة الثانية: شاشة التحكم في الكاميرا والسكانر المباشر (تظهر عند الضغط) -->
+        <div
+          id="scanner-interactive-view"
+          class="live-phone-camera-interface d-none"
+        >
+          <div class="camera-main-box">
+            <!-- أيقونة الكاميرا العلوية -->
+            <div class="camera-top-status text-center">
+              <div class="camera-badge-circle">
+                <i class="bi bi-camera"></i>
+              </div>
+              <p class="camera-instruction-text">
+                وجّه الكاميرا على أي حاجة هترميها<br />وفرّز يقولك هي إيه وتعمل
+                فيها إيه
+              </p>
+            </div>
+
+            <!-- أزرار التحكم والتشغيل -->
+            <div class="camera-action-buttons">
+              <button class="btn btn-cam-trigger btn-primary-cam">
+                <i class="bi bi-camera-video"></i> تشغيل الكاميرا
+              </button>
+              <button class="btn btn-cam-trigger btn-secondary-cam">
+                <i class="bi bi-image"></i> اختيار صورة
+              </button>
+            </div>
+
+            <!-- نص الإرشاد السفلي المكتوب بالملي -->
+            <div class="camera-footer-note text-center">
+              ثبت الحاجة جوه المربع في نور كويس
+            </div>
+
+            <!-- شريط التنقل السفلي للتطبيق (التاب بار) المطابق تماماً لشاشتك -->
+            <div class="app-tab-navigation-bar">
+              <div class="tab-nav-item active">
+                <i class="bi bi-qr-code-scan"></i><span>مسح</span>
+              </div>
+              <div class="tab-nav-item">
+                <i class="bi bi-clock-history"></i><span>سجلي</span>
+              </div>
+              <div class="tab-nav-item">
+                <i class="bi bi-stars"></i><span>الآلي</span>
+              </div>
+              <div class="tab-nav-item">
+                <i class="bi bi-cash-coin"></i><span>الأسعار</span>
+              </div>
+              <div class="tab-nav-item">
+                <i class="bi bi-person"></i><span>حسابي</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="coby-right">
+      <p>فرّز — مشروع تخرج • المعهد العالي للإداره وتكنولوجيا المعلومات بكفر الشيخ • ٢٠٢٦</p>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- External JS File -->
+    <script src="./JS/script.js"></script>
+  </body>
+</html>

@@ -515,7 +515,6 @@
             btnTry.parentNode.replaceChild(newBtnTry, btnTry);
 
             newBtnTry.addEventListener("click", function (e) {
-                e.preventDefault();
                 clearInterval(scanInterval);
                 updateScannerDisplay();
                 scanInterval = setInterval(updateScannerDisplay, 2000);

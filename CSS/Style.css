@@ -1447,3 +1447,358 @@ section#about{
     max-width: 220px;
   }
 }
+
+
+/* ============================================================
+   قسم الماسح الذكي (بلوك الكاميرا المرفوع من نسخة الفريق)
+   ------------------------------------------------------------
+   إضافات فقط. كل القواعد هنا محصورة جوه #scanner-section
+   عشان تصميم الصفحة الأصلي يفضل زي ما هو بالحرف.
+   نفس ألوان الموقع وخطه وهوفر الكروت والأزرار.
+   ============================================================ */
+
+#scanner-section {
+  background-color: var(--bg-dark);
+  padding: 90px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+#scanner-section .section-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+#scanner-section .section-tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  background-color: rgba(32, 201, 151, 0.08);
+  color: var(--primary-green);
+  border: 1px solid rgba(32, 201, 151, 0.2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+#scanner-section .section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#scanner-section .section-sub {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  text-align: center;
+}
+
+#scanner-section .scanner-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 992px) {
+  #scanner-section .scanner-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+#scanner-section .scanner-panel,
+#scanner-section .result-panel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 26px;
+  transition: all 0.3s ease;
+}
+
+#scanner-section .scanner-panel:hover,
+#scanner-section .result-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(32, 201, 151, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+#scanner-section .result-panel {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#scanner-section .cam-icon-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: rgba(32, 201, 151, 0.1);
+  color: var(--primary-green);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  font-size: 1.4rem;
+}
+
+#scanner-section .scanner-panel-title {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+#scanner-section .action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#scanner-section .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#scanner-section .btn-cam {
+  width: 100%;
+  background-color: rgba(32, 201, 151, 0.15);
+  border-color: rgba(32, 201, 151, 0.3);
+  color: var(--primary-green);
+}
+
+#scanner-section .btn-cam:hover {
+  background-color: rgba(32, 201, 151, 0.25);
+  color: #fff;
+}
+
+#scanner-section .btn-upload {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+}
+
+#scanner-section .btn-upload:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+#scanner-section .btn-amber {
+  background-color: var(--btn-orange);
+  border-color: var(--btn-orange);
+  color: #000;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(253, 159, 37, 0.3);
+}
+
+#scanner-section .btn-amber:hover {
+  background-color: #e28113;
+  border-color: #e28113;
+  color: #000;
+  transform: scale(1.03);
+}
+
+#scanner-section .btn-dark {
+  background-color: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+}
+
+#scanner-section .btn-dark:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+#scanner-section .viewport-box {
+  background-color: #01130c;
+  border: 1px dashed rgba(32, 201, 151, 0.3);
+  border-radius: 18px;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+#scanner-section .viewport-box video,
+#scanner-section .viewport-box img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: none;
+}
+
+#scanner-section .viewport-msg {
+  padding: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+#scanner-section .snap-controls {
+  display: none;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#scanner-section .snap-controls.active {
+  display: flex;
+}
+
+#scanner-section .light-hint {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 10px 0 16px;
+}
+
+#scanner-section .mini-nav {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+#scanner-section .mini-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.35;
+  padding: 7px 4px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#scanner-section .mini-nav button:hover {
+  background-color: rgba(32, 201, 151, 0.08);
+  color: var(--primary-green);
+}
+
+#scanner-section .mini-nav button.active {
+  background-color: rgba(32, 201, 151, 0.15);
+  color: var(--primary-green);
+  font-weight: 700;
+}
+
+#scanner-section .result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#scanner-section .res-label {
+  background-color: rgba(32, 201, 151, 0.12);
+  color: var(--primary-green);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+#scanner-section .guide-box {
+  background-color: rgba(32, 201, 151, 0.06);
+  border: 1px solid rgba(36, 53, 48, 0.6);
+  border-right: 4px solid var(--primary-green);
+  border-radius: 16px;
+  padding: 18px;
+  margin-top: 12px;
+}
+
+#scanner-section .guide-box strong {
+  display: block;
+  color: var(--primary-green);
+  margin-bottom: 8px;
+  font-size: 0.96rem;
+}
+
+#scanner-section .guide-box p {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0;
+}
+
+#scanner-section code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: rgba(32, 201, 151, 0.08);
+  color: var(--primary-green);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+@media (max-width: 991px) {
+  #scanner-section {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 575px) {
+  #scanner-section {
+    padding: 56px 0;
+  }
+  #scanner-section .section-title {
+    font-size: 1.65rem;
+  }
+  #scanner-section .section-sub {
+    font-size: 0.95rem;
+  }
+  #scanner-section .scanner-panel,
+  #scanner-section .result-panel {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  #scanner-section .mini-nav {
+    font-size: 0.7rem;
+    gap: 4px;
+  }
+  #scanner-section .viewport-box {
+    min-height: 200px;
+  }
+}
+
+
+/* ===== نتيجة الماسح: نسبة التأكد والاحتمالات ===== */
+.result-panel .result-top { display: flex; align-items: baseline; justify-content: flex-start; gap: 14px; }
+.result-panel .res-conf { font-size: 1.5rem; font-weight: 700; color: #20c997; }
+.result-panel .res-bars { margin-top: 18px; display: grid; gap: 10px; }
+.result-panel .res-bars:empty { display: none; }
+.result-panel .bar-row { display: grid; grid-template-columns: 5.5rem 1fr 3.2rem; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text-muted); }
+.result-panel .bar-track { display: block; position: relative; height: 8px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+.result-panel .bar-fill { display: block; position: absolute; right: 0; top: 0; height: 100%; background: #20c997; border-radius: 99px; }
+.result-panel .bar-fill.dim { background: rgba(32,201,151,0.45); }
+.result-panel .res-warn { margin-top: 16px; border: 1px solid rgba(253,159,37,0.55); background: rgba(253,159,37,0.12); color: #fd9f25; padding: 10px 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.5; }

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2320c997%22%2F%3E%3Cg%20transform%3D%22translate%2812%2012%29%20scale%282.5%29%22%3E%3Cpath%20d%3D%22M9.302%201.256a1.5%201.5%200%200%200-2.604%200l-1.704%202.98a.5.5%200%200%200%20.869.497l1.703-2.981a.5.5%200%200%201%20.868%200l2.54%204.444-1.256-.337a.5.5%200%201%200-.26.966l2.415.647a.5.5%200%200%200%20.613-.353l.647-2.415a.5.5%200%201%200-.966-.259l-.333%201.242-2.532-4.431zM2.973%207.773l-1.255.337a.5.5%200%201%201-.26-.966l2.416-.647a.5.5%200%200%201%20.612.353l.647%202.415a.5.5%200%200%201-.966.259l-.333-1.242-2.545%204.454a.5.5%200%200%200%20.434.748H5a.5.5%200%200%201%200%201H1.723A1.5%201.5%200%200%201%20.421%2012.24l2.552-4.467zm10.89%201.463a.5.5%200%201%200-.868.496l1.716%203.004a.5.5%200%200%201-.434.748h-5.57l.647-.646a.5.5%200%201%200-.708-.707l-1.5%201.5a.498.498%200%200%200%200%20.707l1.5%201.5a.5.5%200%201%200%20.708-.707l-.647-.647h5.57a1.5%201.5%200%200%200%201.302-2.244l-1.716-3.004z%22%20fill%3D%22%230f1715%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" />
     <title>فرّز — مساعد فرز المخلفات بالذكاء الاصطناعي</title>
 
     <!-- Bootstrap 5 RTL CSS -->
@@ -57,7 +58,7 @@
               <a class="nav-link" href="#about">عن المشروع</a>
             </li>
           </ul>
-          <a href="#scanner" class="btn btn-open-scanner" id="btnHeaderScanner"
+          <a href="scanner.html" class="btn btn-open-scanner" id="btnHeaderScanner"
             >افتح الماسح</a
           >
         </div>
@@ -82,7 +83,7 @@
               خطرة يقولك تتصرف إزاي.
             </p>
             <div class="d-flex flex-wrap gap-2">
-              <a href="#scanner" class="btn btn-try" id="btnTryScanner">
+              <a href="#try-now" class="btn btn-try" id="btnTryScanner">
                 <i class="bi bi-qr-code-scan"></i> جرب الماسح
               </a>
               <a href="#how-it-works" class="btn btn-how-it-works">
@@ -140,25 +141,25 @@
           <div class="All">
             <div class="precent-one">
               <div>
-                <h3>٩٦٪</h3>
+                <h3>96.21%</h3>
                 <p>دقة على صور ماشافهاش</p>
               </div>
             </div>
             <div class="precent-one">
               <div>
-                <h3>١١٠+</h3>
+                <h3>110+</h3>
                 <p>حاجة بيعرفها بالاسم</p>
               </div>
             </div>
             <div class="precent-one">
               <div>
-                <h3>١٠٬١٤٦</h3>
+                <h3>4,400</h3>
                 <p>صورة حقيقية اتعلّم منها</p>
               </div>
             </div>
             <div class="precent-one">
               <div>
-                <h3>٠ جنيه</h3>
+                <h3>0 جنيه</h3>
                 <p>تكلفة — ولا اشتراك</p>
               </div>
             </div>
@@ -526,8 +527,8 @@
 
               <p class="about-desc-paragraph">
                 فرّز (Waste Classification Assistant) بيستخدم شبكة عصبية
-                (MobileCLIP من Apple) متدربة بالتعلم بالنقل على ١٠ آلاف صورة
-                مخلفات حقيقية من ٥ مصادر مفتوحة، مع قاموس لأكثر من ١١٠ حاجة من
+                (MobileCLIP من Apple) متدربة بالتعلم بالنقل على 4000 آلاف صورة
+                مخلفات حقيقية من 5 مصادر مفتوحة، مع قاموس لأكثر من 110 حاجة من
                 البيت، وقاعدة معرفة بالأسعار والنصائح من السوق المصري.
               </p>
 
@@ -561,7 +562,7 @@
 
     <!-- Footer -->
     <!-- 6. Section: جربه دلوقتي والماسح التفاعلي -->
-    <section class="final-cta-scanner-section">
+    <section class="final-cta-scanner-section" id="try-now">
       <div class="container">
         <!-- الواجهة الأولى: النص والزر (تظهر أولاً) -->
         <!-- التعديل المطلوب لزرار الانتقال لصفحة جديدة -->
@@ -571,7 +572,7 @@
             مش محتاج تنزّل أبليكيشن — افتح الموقع من موبايلك ووجّه الكاميرا.
           </p>
 
-          <!-- تم تحويله لرابط ينقلك لصفحة مستقلة اسمها scanner.html وفي تبويب جديد -->
+          <!-- الزر بينقلك لقسم الماسح الشغال تحت في نفس الصفحة -->
           <a
             href="scanner.html"
             class="btn btn-action-pulse text-decoration-none"
@@ -633,6 +634,8 @@
         </div>
       </div>
     </section>
+      <!-- الماسح الفعلي المرتبط بـ Colab API -->
+
     <div class="coby-right">
       <p>فرّز — مشروع تخرج • المعهد العالي للإداره وتكنولوجيا المعلومات بكفر الشيخ • ٢٠٢٦</p>
     </div>
@@ -641,5 +644,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!-- External JS File -->
     <script src="./JS/script.js"></script>
+    <!-- Camera + model script (the teammate's block, lifted as-is) -->
   </body>
 </html>

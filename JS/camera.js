@@ -68,10 +68,31 @@
       if (outWarn) { outWarn.hidden = true; outWarn.textContent = ""; }
     }
 
+    // يقرأ النتيجة بالصوت بالعربي (ميزة كبار السن وضعاف النظر)
+    let farrazVoiceOn = true;
+    function speakResult(name, tip) {
+      try {
+        if (!farrazVoiceOn || !("speechSynthesis" in window) || !name) return;
+        window.speechSynthesis.cancel();
+        const text = tip ? name + ". " + tip : name;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ar-EG";
+        u.rate = 0.95;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const arVoice = voices.filter(function (v) {
+          return (v.lang || "").toLowerCase().indexOf("ar") === 0;
+        })[0];
+        if (arVoice) u.voice = arVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) { /* المتصفح مش بيدعم الصوت */ }
+    }
+    window.farrazVoiceToggle = function (on) { farrazVoiceOn = !!on; if (!on) { try { window.speechSynthesis.cancel(); } catch (e) {} } };
+
     function renderResult(data) {
       const ar = LABEL_AR[data.label] || data.label;
       outLabel.textContent = `${ar} (${data.label})`;
       outTip.textContent = data.recycling_tip || "افصل الخامة عن أي شوائب قبل التدوير.";
+      speakResult(ar, data.recycling_tip || "");
 
       if (outConf) {
         outConf.textContent = (typeof data.confidence === "number")

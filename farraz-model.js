@@ -22,14 +22,28 @@
   var readyPromise = null;
 
   // ---------- loading helpers ----------
-  function loadScript(src) {
+  function loadScript(src, attempts) {
+    var tries = attempts || 3;
     return new Promise(function (resolve, reject) {
-      var s = document.createElement("script");
-      s.src = src;
-      s.async = false;
-      s.onload = function () { resolve(); };
-      s.onerror = function () { reject(new Error("تعذر تحميل ملف: " + src)); };
-      document.head.appendChild(s);
+      var attempt = 0;
+      function tryOnce() {
+        attempt++;
+        var s = document.createElement("script");
+        s.src = src;
+        s.async = false;
+        s.onload = function () { resolve(); };
+        s.onerror = function () {
+          if (s.parentNode) s.parentNode.removeChild(s);
+          if (attempt < tries) {
+            // الشبكة بتقطع أحيانًا على الموبايل: نعيد المحاولة قبل ما نستسلم
+            setTimeout(tryOnce, attempt === 1 ? 400 : 1200);
+          } else {
+            reject(new Error("تعذر تحميل ملف: " + src));
+          }
+        };
+        document.head.appendChild(s);
+      }
+      tryOnce();
     });
   }
 
@@ -284,12 +298,14 @@
         graphOptimizationLevel: "all"
       });
       head = createHead(headData.man, headData.buf);
-      state.status = "ready"; state.progress = 1;
+      state.status = "ready"; state.progress = 1; state.error = null;
       if (onStatus) onStatus(state);
       return true;
     })().catch(function (e) {
       state.status = "error"; state.error = e && e.message ? e.message : String(e);
       if (onStatus) onStatus(state);
+      // نصفّر الوعد عشان المحاولة الجاية تبدأ من الأول بدل ما ترجع نفس الخطأ
+      readyPromise = null;
       throw e;
     });
     return readyPromise;

@@ -28,8 +28,22 @@
 })();
 
 /* ==== من هنا: سكربت الفريق كما هو بالحرف ==== */
-    // غيّر الرابط ده فقط لو قفلت Colab وعملت Restart وطلع لك رابط trycloudflare جديد
-    const FARRAZ_API_URL =" https://poems-mpeg-competent-sales.trycloudflare.com/predict" ;
+    // الموديل بيشتغل جوه الصفحة نفسها (JS/farraz-model.js) — مفيش سيرفر ولا رابط خارجي.
+    // إرشادات التخلص الصح لكل فئة من الـ 11 فئة.
+    const RECYCLING_TIPS = {
+      battery: "البطاريات متتحطش في سلة المخلفات العادية. ودّيها لنقطة تجميع بطاريات أو محل إلكترونيات، ولو منتفخة أو مكسورة حطها في كيس مقفول بعيد عن الحرارة.",
+      cardboard: "افرد الكرتون وشيل الشريط اللاصق وبواقي الأكل، واطويه وحطه في سلة الورق. الكرتون المدهّن بالأكل (زي علب البيتزا) سيبه في المخلفات العضوية.",
+      ewaste: "الإلكترونيات القديمة فيها معادن ومواد خطرة. متكسّرهاش ومتحطهاش في الزبالة، ودّيها لنقطة تجميع إلكترونيات أو محل صيانة.",
+      glass: "الزجاج بيتعاد تدويره من غير ما يفقد جودته. اشطفه وشيل الغطاء وحطه في سلة الزجاج، ولو مكسور لُفّه في ورق مقوى قبل الرمي.",
+      medicine: "الأدوية المنتهية متترميش في الزبالة ولا في البلاعات. ودّيها لصيدلية بتستقبل الأدوية المنتهية، وسيبها في علبتها الأصلية.",
+      metal: "العلب المعدنية تتغسل وتتضغط لو ممكن، وبعدين تتحط في سلة المعدن. العلب الحادة لُفّها في ورق قبل الرمي.",
+      organic: "المخلفات العضوية (بواقي أكل وقشور وورق شجر) تتحط في كيس منفصل، ولو عندك مكان اعمل منها كومبوست.",
+      paper: "الورق لازم يكون ناشف ونضيف. شيل الدبابيس والملفات، ولو مبلول أو مدهّن بالأكل سيبه في المخلفات العامة.",
+      plastic: "اشطف العبوة البلاستيك وشيل الغطاء لو نوعه مختلف، واضغطها لتوفير المساحة، وحطها في سلة البلاستيك.",
+      textile: "الهدوم السليمة تبرّع بيها، والتالفة حطها في نقطة تجميع منسوجات أو استخدمها كخرق تنظيف بدل الرمي.",
+      trash: "الفئة دي مش قابلة للتدوير. حطها في كيس مقفول في المخلفات العامة، ولو فيها حاجة حادة أو مواد كيماوية اعزلها الأول."
+    };
+    const LOW_CONF_THRESHOLD = 60;
     const LABEL_AR = {
       battery: "بطارية",
       cardboard: "كرتون",
@@ -125,7 +139,7 @@
       }
 
       if (outWarn) {
-        if (typeof data.confidence === "number" && data.confidence < 60) {
+        if (typeof data.confidence === "number" && data.confidence < LOW_CONF_THRESHOLD) {
           outWarn.hidden = false;
           outWarn.textContent = "⚠ نسبة التأكد أقل من 60%. صوّر تاني والحاجة أقرب وفي نور أفضل عشان النتيجة تبقى أدق.";
         } else {
@@ -181,29 +195,63 @@
       }
     }
 
-    async function sendToBackend(blob, filename = "image.jpg") {
+    // ---- تشغيل الموديل محليًا ----
+    function blobToImage(blob) {
+      return new Promise(function (resolve, reject) {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("تعذر قراءة الصورة")); };
+        img.src = url;
+      });
+    }
+
+    function modelStatusText(st) {
+      if (st.status === "downloading") return "جاري تحميل الموديل... " + Math.round((st.progress || 0) * 100) + "%";
+      if (st.status === "starting") return "جاري تجهيز الموديل...";
+      if (st.status === "loading") return "جاري تحميل الموديل...";
+      return "";
+    }
+
+    function warmUpModel() {
+      if (!window.FarrazModel) return;
+      window.FarrazModel.load(function (st) {
+        if (st.status === "ready" || st.status === "error") return;
+        if (camPlaceholder && camPlaceholder.style.display !== "none") {
+          camPlaceholder.textContent = modelStatusText(st);
+        }
+      }).catch(function () { /* الخطأ بيظهر وقت التصنيف */ });
+    }
+
+    async function classifyLocally(blob) {
       resetResult();
       outLabel.textContent = "جاري التصنيف...";
-      outTip.textContent = "يتم تحليل الصورة وإحضار إرشادات إعادة التدوير...";
+      outTip.textContent = "الصورة بتتحلل على جهازك مباشرة بدون سيرفر...";
 
       try {
-        const fd = new FormData();
-        fd.append("file", blob, filename);
-
-        const resp = await fetch(FARRAZ_API_URL, {
-          method: "POST",
-          body: fd
-        });
-
-        if (!resp.ok) {
-          throw new Error(`خطأ من السيرفر (${resp.status})`);
+        if (!window.FarrazModel) throw new Error("ملف التشغيل مش محمّل");
+        if (!window.FarrazModel.isReady()) {
+          outTip.textContent = "جاري تحميل الموديل أول مرة (بيحصل مرة واحدة بس)...";
+          await window.FarrazModel.load(function (st) {
+            if (st.status === "downloading") {
+              outTip.textContent = "جاري تحميل الموديل... " + Math.round((st.progress || 0) * 100) + "%";
+            }
+          });
         }
-
-        const data = await resp.json();
-        renderResult(data);
+        const img = await blobToImage(blob);
+        const res = await window.FarrazModel.classify(img);
+        const confidence = Math.round(res.prob * 1000) / 10;
+        renderResult({
+          label: res.label,
+          confidence: confidence,
+          recycling_tip: RECYCLING_TIPS[res.label] || "افصل الخامة عن أي شوائب قبل التدوير.",
+          top_3: res.all.slice(0, 3).map(function (t) {
+            return { label: t.label, confidence: Math.round(t.prob * 1000) / 10 };
+          })
+        });
       } catch (e) {
-        outLabel.textContent = "تعذر الاتصال";
-        outTip.textContent = `تأكد أن نوتبوك Colab مفتوحة والـ Tunnel شغال. (${e.message})`;
+        outLabel.textContent = "الماسح مش جاهز";
+        outTip.textContent = "تعذر تشغيل الموديل على الجهاز ده. جرّب تحديث الصفحة أو متصفح تاني (Chrome أو Safari حديث). (" + (e.message || e) + ")";
       }
     }
 
@@ -228,7 +276,7 @@
           camPreview.src = URL.createObjectURL(blob);
           camPreview.style.display = "block";
           stopStream();
-          sendToBackend(blob, "capture.jpg");
+          classifyLocally(blob);
         },
         "image/jpeg",
         0.9
@@ -242,7 +290,7 @@
       camPlaceholder.style.display = "none";
       camPreview.src = URL.createObjectURL(file);
       camPreview.style.display = "block";
-      sendToBackend(file, file.name || "upload.jpg");
+      classifyLocally(file);
     });
 
     document.querySelectorAll(".mini-nav button").forEach((btn) => {
@@ -253,3 +301,6 @@
         if (target) target.scrollIntoView({ behavior: "smooth" });
       });
     });
+
+    // ابدأ تحميل الموديل بمجرد فتح الصفحة عشان يبقى جاهز وقت التصوير
+    window.addEventListener("load", warmUpModel);
